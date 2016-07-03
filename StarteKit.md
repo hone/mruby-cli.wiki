@@ -1,5 +1,7 @@
 Welcome to the mruby-cli wiki!
 
+mruby-simplehttpserver example
+
 ```
 gem install mgem
 mruby-cli --setup mruby_app
@@ -58,7 +60,44 @@ end
 
 ```
 
+Load your code
+```rb
+# mruby_app/mrblib/mruby_app.rb
+def __main__(argv)
+  if argv[1] == "version"
+    puts "v#{MrubyApp::VERSION}"
+  else
+    puts "server.run at http://127.0.0.1:8001"
+    server = SimpleHttpServer.new({
+      :server_ip => "0.0.0.0",
+      :port  =>  8001,
+      :document_root => "./",
+      :debug => false,
+    })
+    server.http do |r|
+      server.set_response_headers({
+        "Server" => "my-mruby-simplehttpserver",
+        "Date" => server.http_date,
+      })
+    end
+    server.location "/" do |r|
+      server.set_response_headers "Content-type" => "text/html; charset=utf-8"
+      server.response_body = "<h1>root path.</h1>\n"
+      server.create_response
+    end
+    server.run
+  end
+end
+```
+
 
 ```
+docker-machine start default
+docker-compose build
 docker-compose run compile
+docker-compose run shell
+docker-compose run mtest
+docker-compose run bintest
+docker-compose run release
+docker-compose run package
 ```
