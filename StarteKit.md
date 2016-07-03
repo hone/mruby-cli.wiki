@@ -100,7 +100,7 @@ after `docker-compose build` I did it
 
 ```sh
 mruby_app/mruby/build/x86_64-apple-darwin14/bin/mruby_app
-# mruby_app fail on ferst request and I dont known why at this moment
+# mruby_app fail on first request and I dont known why at this moment
 # try this
 mruby_app/mruby/build/x86_64-apple-darwin14/bin/mruby mruby_app/mrblib/mruby_app.rb
 
@@ -132,3 +132,5 @@ Total request made: 10000
 Total time taken: 80.9043 seconds
 ```
 
+
+I just leave it here like cheat sheet
