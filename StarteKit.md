@@ -1,7 +1,5 @@
 Welcome to the mruby-cli wiki!
 
-
-
 ```
 gem install mgem
 mruby-cli --setup mruby_app
@@ -10,9 +8,14 @@ mgem update
 mgem list
 for i in `echo "mruby-io mruby-pack mruby-socket mruby-http mruby-simplehttpserver"`; do mgem add $i; done
 mgem list active
+mgem config default
+# merge build_config.rb
 ```
 
+My example
+
 ```rb
+# build_config.rb
 def gem_config(conf)
   conf.gembox 'full-core'
   # user-defined GEMs
