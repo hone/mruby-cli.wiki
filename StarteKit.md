@@ -19,7 +19,6 @@ My example
 ```rb
 # build_config.rb
 def gem_config(conf)
-  conf.gembox 'full-core'
   # user-defined GEMs
   conf.gem :git => 'https://github.com/gromnitsky/mruby-dir-glob.git'
   conf.gem :git => 'https://github.com/iij/mruby-dir.git'
@@ -35,11 +34,6 @@ end
 
 MRuby::Build.new do |conf|
   toolchain :clang
-
-  conf.enable_bintest
-  conf.enable_debug
-  conf.enable_test
-
   gem_config(conf)
 end
 
